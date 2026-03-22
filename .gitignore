@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+output/
+tmp/
+.env
+.serena/

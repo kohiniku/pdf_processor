@@ -1,0 +1,36 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://localhost:5173}
+      OUTPUT_ROOT: ${OUTPUT_ROOT:-/app/output}
+      TEMP_ROOT: ${TEMP_ROOT:-/app/tmp}
+      HISTORY_DB_PATH: ${HISTORY_DB_PATH:-output/history.sqlite3}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-glm-ocr:latest}
+      OLLAMA_TIMEOUT_SECONDS: ${OLLAMA_TIMEOUT_SECONDS:-180}
+      OLLAMA_KEEP_ALIVE: ${OLLAMA_KEEP_ALIVE:-0s}
+      ENABLE_LAYOUT: ${ENABLE_LAYOUT:-false}
+      PDF_RENDER_SCALE: ${PDF_RENDER_SCALE:-2.0}
+      PDF_MAX_IMAGE_DIMENSION: ${PDF_MAX_IMAGE_DIMENSION:-1536}
+      OCR_PROMPT_PAPER: ${OCR_PROMPT_PAPER:-You are an OCR engine for academic papers. Extract only the main body text from this page. Keep the title, abstract, section headings, paragraphs, and equation text that are part of the main reading flow. Exclude headers, footers, page numbers, running heads, line numbers, footnotes, endnotes, marginal notes, editor annotations, references, bibliography entries, author affiliations, and figure or table captions unless they are embedded inside the main paragraph flow. Return only the extracted body text without commentary.}
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ./output:/app/output
+      - ./tmp:/app/tmp
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"

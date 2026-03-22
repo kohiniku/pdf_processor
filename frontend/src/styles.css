@@ -1,0 +1,379 @@
+:root {
+  color-scheme: light;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  --bg: #f4efe5;
+  --surface: rgba(255, 252, 247, 0.92);
+  --surface-strong: #fffdf9;
+  --ink: #1f1a17;
+  --muted: #6f655b;
+  --accent: #0f766e;
+  --accent-soft: #c8efe9;
+  --danger: #b91c1c;
+  --border: rgba(31, 26, 23, 0.08);
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.18), transparent 30%),
+    radial-gradient(circle at top right, rgba(217, 119, 6, 0.16), transparent 26%),
+    linear-gradient(180deg, #fbf6ee 0%, #f4efe5 100%);
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: min(1080px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 48px 0 56px;
+}
+
+.hero {
+  padding: 12px 4px 28px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.hero h1,
+.status-header h2,
+.preview-header h2,
+.history-header h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.02;
+}
+
+.lead {
+  max-width: 760px;
+  color: var(--muted);
+  margin: 16px 0 0;
+  font-size: 1.05rem;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 48px rgba(31, 26, 23, 0.08);
+  margin-bottom: 18px;
+}
+
+.upload-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 260px) auto;
+  gap: 16px;
+  align-items: end;
+}
+
+.file-picker {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.file-picker input,
+.file-picker select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-strong);
+}
+
+.mode-picker select {
+  appearance: none;
+}
+
+button {
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0f766e, #0b5f59);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.secondary-button {
+  background: transparent;
+  border: 1px solid rgba(15, 118, 110, 0.24);
+  color: var(--accent);
+}
+
+.selected-file {
+  margin: 14px 2px 0;
+}
+
+.mode-help {
+  margin: 10px 2px 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.status-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.status-header,
+.preview-header {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  align-items: end;
+}
+
+.progress-meta {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  text-align: right;
+}
+
+.progress-meta strong {
+  font-size: 1.75rem;
+}
+
+.progress-meta span {
+  color: var(--muted);
+}
+
+.progress-track {
+  overflow: hidden;
+  border-radius: 999px;
+  height: 14px;
+  background: rgba(15, 118, 110, 0.12);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0f766e, #14b8a6);
+  transition: width 220ms ease;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.status-card {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+}
+
+.status-card span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.download-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.download-actions a {
+  text-decoration: none;
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.preview-body {
+  margin: 0;
+  min-height: 320px;
+  max-height: 680px;
+  overflow: auto;
+  padding: 22px;
+  border-radius: 18px;
+  background: #1f1a17;
+  color: #f9f4ee;
+  font-family: "SFMono-Regular", "Consolas", monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.error-banner {
+  margin: 14px 0 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  color: var(--danger);
+  background: rgba(185, 28, 28, 0.08);
+  border: 1px solid rgba(185, 28, 28, 0.15);
+}
+
+.history-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.history-header,
+.history-preview-meta {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  align-items: end;
+}
+
+.history-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.history-list {
+  display: grid;
+  gap: 12px;
+}
+
+.history-item {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: none;
+}
+
+.history-item.active {
+  border-color: rgba(15, 118, 110, 0.4);
+  background: linear-gradient(180deg, rgba(200, 239, 233, 0.65), rgba(255, 253, 249, 0.95));
+}
+
+.history-item-top {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: start;
+}
+
+.history-item-top span,
+.history-item small,
+.history-output-path,
+.history-preview-meta span {
+  color: var(--muted);
+}
+
+.history-item p,
+.history-output-path {
+  margin: 0;
+}
+
+.mode-badge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.detail-mode-badge {
+  justify-self: start;
+}
+
+.history-preview {
+  display: grid;
+  gap: 16px;
+}
+
+.history-preview-meta h3 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.history-preview-body {
+  min-height: 260px;
+  max-height: 520px;
+}
+
+@media (max-width: 820px) {
+  .app-shell {
+    width: min(100vw - 20px, 1080px);
+    padding-top: 28px;
+  }
+
+  .upload-form,
+  .status-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .status-header,
+  .preview-header {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .history-header,
+  .history-preview-meta,
+  .history-item-top {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .progress-meta {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .history-layout {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,18 @@
+[project]
+name = "pdf-processor"
+version = "0.1.0"
+description = "Local PDF OCR extraction app powered by FastAPI, React, and Ollama GLM-OCR"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "httpx>=0.27.0,<1.0.0",
+    "pydantic-settings>=2.6.0,<3.0.0",
+    "pymupdf>=1.24.13,<2.0.0",
+    "python-dotenv>=1.0.1,<2.0.0",
+    "python-multipart>=0.0.18,<1.0.0",
+    "uvicorn[standard]>=0.32.0,<1.0.0",
+]
+
+[tool.uv]
+package = false
